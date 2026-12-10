@@ -42,7 +42,14 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - arsip-net
     restart: unless-stopped
+
+networks:
+  arsip-net:
+    external: true
 
 volumes:
   db_arsip_digital_data:
